@@ -1,0 +1,531 @@
+/* =========================================
+   BASE SETUP & VARIABLES (Enhanced)
+   ========================================= */
+:root {
+    --bg-color: #080808;
+    --text-color: #ffffff;
+    --text-muted: #aaaaaa;
+    --primary-color: #9d4edd; /* Slightly brighter purple */
+    --primary-glow: rgba(157, 78, 221, 0.4);
+    --navbar-bg: rgba(10, 10, 10, 0.9);
+    --card-bg: rgba(26, 26, 26, 0.4); /* For glassmorphism */
+    --border-color: rgba(255, 255, 255, 0.08);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Smoother bezier curve */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Enhanced Background Glowing Effect */
+.glow-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 15% 15%, rgba(123, 44, 191, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(123, 44, 191, 0.1) 0%, transparent 40%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   SCROLL ANIMATIONS (Smoother)
+   ========================================= */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================================
+   NAVBAR (Polished)
+   ========================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--navbar-bg);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.nav-content {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: #fff;
+    background: linear-gradient(to right, #fff, var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-color);
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+/* =========================================
+   GENERAL SECTION STYLING
+   ========================================= */
+.section {
+    padding: 140px 0 100px 0;
+    width: 85%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title-area {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.subtitle {
+    color: var(--primary-color);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: linear-gradient(to bottom, #fff 40%, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+   HERO SECTION (Fixing Typewriter Jump)
+   ========================================= */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 80px; /* Offset for navbar */
+}
+
+.hero-content {
+    flex: 1.2;
+    padding-right: 2rem;
+}
+
+/* Fix for Typewriter jump */
+.type-container {
+    min-height: 1.6em; /* Reserves vertical space */
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.greeting {
+    font-family: var(--font-body);
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Typewriter blinking cursor effect */
+.greeting::after {
+    content: '|';
+    animation: blink 1s infinite;
+    color: var(--primary-color);
+    margin-left: 2px;
+    font-weight: bold;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.name {
+    font-family: var(--font-heading);
+    font-size: 4.8rem;
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #fff 10%, var(--primary-color) 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.role {
+    font-size: 1.4rem;
+    color: #ccc;
+    font-weight: 400;
+}
+
+/* Profile Card (Glassmorphism & Glow) */
+.profile-card-container {
+    perspective: 1500px;
+    flex: 0.8;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.profile-card {
+    background: rgba(20, 20, 20, 0.5);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.profile-card:hover {
+    transform: translateY(-10px) rotateY(-5deg) rotateX(5deg);
+    border-color: rgba(157, 78, 221, 0.4);
+    box-shadow: 0 10px 40px rgba(157, 78, 221, 0.2);
+}
+
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin-bottom: 2rem;
+    object-fit: cover;
+    border: 3px solid #111;
+    box-shadow: 0 0 0 3px var(--primary-color), 0 0 20px rgba(157, 78, 221, 0.5);
+    filter: grayscale(100%);
+    transition: var(--transition);
+}
+
+.profile-card:hover .profile-img {
+    filter: grayscale(0%);
+    transform: scale(1.05) translateZ(20px);
+}
+
+.profile-card h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.profile-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+/* Social Links with Glow */
+.social-links img {
+    width: 24px;
+    height: 24px;
+    margin: 1rem 12px;
+    filter: invert(1) opacity(0.5);
+    transition: var(--transition);
+}
+
+.social-links a:hover img {
+    filter: invert(1) opacity(1);
+    transform: translateY(-3px) scale(1.1);
+}
+
+.contact-btn {
+    background: linear-gradient(135deg, var(--primary-color), #bc4fff);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    margin-top: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-btn:hover {
+    box-shadow: 0 5px 20px rgba(157, 78, 221, 0.6);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   TICKER EFFECT (Refined)
+   ========================================= */
+.ticker {
+    background-color: #fff;
+    padding: 1.2rem 0;
+    overflow: hidden;
+    margin: 3rem -50vw;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+}
+
+.ticker-content {
+    display: flex;
+    animation: tickerAnimation 30s linear infinite;
+    white-space: nowrap;
+}
+
+.ticker-content span {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-right: 3rem;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@keyframes tickerAnimation {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* =========================================
+   ABOUT SECTION (Glassmorphism Info Cards)
+   ========================================= */
+.about-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text {
+    font-size: 1.5rem;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 900px;
+    color: #ddd;
+    margin-bottom: 2rem;
+}
+
+.info-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+/* Glassmorphism Card Style */
+.info-card {
+    background: rgba(15, 15, 15, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.info-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(157, 78, 221, 0.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Neon border glow effect on hover */
+.card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(157, 78, 221, 0.15), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.info-card:hover .card-glow {
+    opacity: 1;
+}
+
+.icon-header {
+    font-size: 2rem;
+    background: rgba(157, 78, 221, 0.15);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(157, 78, 221, 0.2);
+}
+
+.info-card h3 {
+    font-family: var(--font-heading);
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.info-card ul {
+    list-style-type: none;
+    padding: 0;
+    line-height: 2;
+    font-size: 1.05rem;
+    color: #ccc;
+}
+
+.info-card li strong {
+    color: #fff;
+}
+
+/* =========================================
+   CONTACT SECTION (Polish Form)
+   ========================================= */
+.contact-subtitle {
+    text-align: center;
+    margin-bottom: 3rem;
+    margin-top: -3rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Unified glass card style */
+.glass-card {
+    background: rgba(15, 15, 15, 0.5);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    background-color: rgba(0, 0, 0, 0.3);
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.2rem;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 180px;
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.3);
+    background-color: rgba(20, 20, 20, 0.8);
+}
+
+/* Contact Button enhancement */
+.contact-form button {
+    margin-top: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), #bc4fff);
+    font-family: var(--font-heading);
+    color: white;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid var(--border-color);
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Adjustments for Mobile)
+   ========================================= */
+@media (max-width: 900px) {
+    .name { font-size: 3.5rem; }
+}
+
+@media (max-width: 768px) {
+    .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px;}
+    .hero-content { padding-right: 0; margin-top: 3rem; }
+    .type-container { justify-content: center; }
+    .name { font-size: 3rem; }
+    .profile-card-container { justify-content: center; }
+    .section { width: 90%; padding: 100px 0 60px 0; }
+    .contact-form { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1; }
+    .about-text { font-size: 1.2rem; }
+}
